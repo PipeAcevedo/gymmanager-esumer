@@ -5,8 +5,13 @@ const blankPlan = { nombre: '', descripcion: '', precio: '', duracion_dias: '' }
 const blankMembership = { usuario_id: '', plan_id: '', fecha_inicio: new Date().toISOString().slice(0, 10) };
 
 function showDate(value) {
+  if (typeof value !== 'string' || !value.trim()) return '—';
+
+  const date = new Date(`${value}T00:00:00`);
+  if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== value) return '—';
+
   return new Intl.DateTimeFormat('es', { day: 'numeric', month: 'short', year: 'numeric' })
-    .format(new Date(`${value}T00:00:00`));
+    .format(date);
 }
 
 function statusClass(status) {
